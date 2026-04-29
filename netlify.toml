@@ -2,6 +2,6 @@
   command = "npm run build"
   publish = "public"
 
-[[edge_functions]]
+[[functions]]
   function = "api"
   path = "/*"
