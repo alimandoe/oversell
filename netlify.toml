@@ -3,5 +3,5 @@
   publish = "public"
 
 [[src_functions]]
-  function = "index"
+  function = "api"
   path = "/*"
