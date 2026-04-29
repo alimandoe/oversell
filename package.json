@@ -1,7 +1,7 @@
 {
-  "name": "turpal-client",
+  "name": "oversell",
   "version": "1.0.0",
-  "description": "Turpal client api to connect experiences ",
+  "description": "Oversell shopping api",
   "private": true,
   "license": "MIT",
   "scripts": {
