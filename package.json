@@ -1,7 +1,7 @@
 {
-  "name": "oversell",
+  "name": "ecommerce-rate",
   "version": "1.0.0",
-  "description": "Oversell shopping api",
+  "description": "rate your shopping and show products to customer",
   "private": true,
   "license": "MIT",
   "scripts": {
