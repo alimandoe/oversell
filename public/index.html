@@ -1,12 +1,220 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ecommerce rate products</title>
-  </head>
-  <body>
-    <h1>ecommerce rate products</h1>
-    <p>your shopping api rate is ready <code>/*</code>.</p>
-  </body>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Alimo Ndoe | Data Analyst</title>
+
+	<style>
+		:root {
+			--primary: #1f2937;
+			--accent: #2563eb;
+			--light: #f9fafb;
+			--text: #111827;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: "Segoe UI", sans-serif;
+		}
+
+		body {
+			background: var(--light);
+			color: var(--text);
+			line-height: 1.6;
+		}
+
+		header {
+			background: var(--primary);
+			color: white;
+			padding: 2rem 1rem;
+			text-align: center;
+		}
+
+		header h1 {
+			font-size: 2.2rem;
+		}
+
+		header p {
+			opacity: 0.85;
+			margin-top: 0.5rem;
+		}
+
+		nav {
+			margin-top: 1rem;
+		}
+
+		nav a {
+			color: white;
+			margin: 0 10px;
+			text-decoration: none;
+			font-size: 0.9rem;
+			font-weight: 500;
+		}
+
+		nav a:hover {
+			text-decoration: underline;
+		}
+
+		.container {
+			max-width: 1000px;
+			margin: auto;
+			padding: 1.5rem;
+		}
+
+		.section {
+			margin-bottom: 2rem;
+		}
+
+		.card {
+			background: white;
+			padding: 1.5rem;
+			border-radius: 10px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+		}
+
+		.hero {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+		}
+
+		.hero img {
+			width: 140px;
+			height: 140px;
+			border-radius: 50%;
+			margin-bottom: 1rem;
+		}
+
+		.grid {
+			display: grid;
+			gap: 1rem;
+		}
+
+		.skills {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.skill {
+			background: var(--accent);
+			color: white;
+			padding: 0.4rem 0.9rem;
+			border-radius: 20px;
+			font-size: 0.85rem;
+		}
+
+		footer {
+			text-align: center;
+			padding: 1rem;
+			background: var(--primary);
+			color: white;
+			margin-top: 2rem;
+		}
+
+		@media (min-width: 700px) {
+			.hero {
+				flex-direction: row;
+				text-align: left;
+				gap: 2rem;
+			}
+
+			.grid-2 {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+<header>
+	<h1>Alimo Ndoe</h1>
+	<p>Data Analyst | Business Intelligence Specialist</p>
+
+	<nav>
+		<a href="#about">About</a>
+		<a href="#experience">Experience</a>
+		<a href="#skills">Skills</a>
+		<a href="#contact">Contact</a>
+	</nav>
+</header>
+
+<div class="container">
+
+	<!-- About -->
+	<section id="about" class="section">
+		<div class="card hero">
+			<img src="https://via.placeholder.com/140" alt="Profile">
+			<div>
+				<h2>About Me</h2>
+				<p>
+					I’m Alimo Ndoe, a data analyst with over 5 years of experience transforming complex datasets into actionable insights.
+					I specialize in business intelligence, data visualization, and predictive analytics. I enjoy solving real-world
+					problems with data and helping organizations make smarter decisions.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Experience -->
+	<section id="experience" class="section">
+		<div class="card">
+			<h2>Experience</h2>
+			<div class="grid">
+				<div>
+					<h3>Senior Data Analyst — NovaMetrics Ltd.</h3>
+					<p><em>2022 – Present</em></p>
+					<p>
+						Lead analytics initiatives, built dashboards in Power BI, and improved reporting efficiency by 35%.
+					</p>
+				</div>
+
+				<div>
+					<h3>Data Analyst — InsightCore</h3>
+					<p><em>2019 – 2022</em></p>
+					<p>
+						Conducted statistical analysis, automated reporting pipelines, and collaborated with cross-functional teams.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Skills -->
+	<section id="skills" class="section">
+		<div class="card">
+			<h2>Skills</h2>
+			<div class="skills">
+				<span class="skill">SQL</span>
+				<span class="skill">Python</span>
+				<span class="skill">Power BI</span>
+				<span class="skill">Excel</span>
+				<span class="skill">Tableau</span>
+				<span class="skill">Data Modeling</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Contact -->
+	<section id="contact" class="section">
+		<div class="card">
+			<h2>Contact</h2>
+			<p>Email: alimandoe10@atomicmail.io</p>
+			<p>Phone: +44 7700 900123</p>
+			<p>Location: London, UK</p>
+		</div>
+	</section>
+
+</div>
+
+<footer>
+	<p>© 2026 Alimo Ndoe</p>
+</footer>
+
+</body>
 </html>

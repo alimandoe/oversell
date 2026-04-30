@@ -11,6 +11,10 @@ const STRIP_HEADERS = new Set([
   "transfer-encoding",
   "upgrade",
   "forwarded",
+  "via", // حذف هدر Via که نشان‌دهنده پروکسی است
+  "x-nf-request-id",
+  "x-nf-client-connection-ip",
+  "x-real-ip",
   "x-forwarded-host",
   "x-forwarded-proto",
   "x-forwarded-port",
@@ -18,7 +22,7 @@ const STRIP_HEADERS = new Set([
 
 export default async function handler(request) {
   if (!TARGET_BASE) {
-    return new Response("Misconfigured: base url is not set", { status: 500 });
+    return new Response("Service Unavailable", { status: 503 });
   }
 
   try {
@@ -26,44 +30,46 @@ export default async function handler(request) {
     const targetUrl = TARGET_BASE + url.pathname + url.search;
 
     const headers = new Headers();
-    let clientIp = null;
+
+    // ۱. شبیه‌سازی یک مرورگر استاندارد در صورتی که کلاینت هدر ن فرستاده باشد
+    const defaultUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
     for (const [key, value] of request.headers) {
       const k = key.toLowerCase();
-      if (STRIP_HEADERS.has(k)) continue;
-      if (k.startsWith("x-nf-")) continue;
-      if (k.startsWith("x-netlify-")) continue;
-      if (k === "x-real-ip") {
-        clientIp = value;
+
+      // ۲. حذف تمام هدرهای اختصاصی Netlify که هویت پروکسی را فاش می‌کنند
+      if (STRIP_HEADERS.has(k) || k.startsWith("x-nf-") || k.startsWith("x-netlify-")) {
         continue;
       }
-      if (k === "x-forwarded-for") {
-        if (!clientIp) clientIp = value;
-        continue;
-      }
+
       headers.set(k, value);
     }
 
-    if (clientIp) headers.set("x-forwarded-for", clientIp);
+    // ۳. اطمینان از وجود User-Agent معتبر
+    if (!headers.has("user-agent")) {
+      headers.set("user-agent", defaultUserAgent);
+    }
 
     const method = request.method;
-    const hasBody = method !== "GET" && method !== "HEAD";
-
     const fetchOptions = {
       method,
       headers,
-      redirect: "manual",
+      redirect: "manual", // جلوگیری از تعقیب خودکار Redirectها توسط ورکر
     };
 
-    if (hasBody) {
+    if (method !== "GET" && method !== "HEAD") {
       fetchOptions.body = request.body;
     }
 
     const upstream = await fetch(targetUrl, fetchOptions);
 
+    // ۴. پاکسازی هدرهای پاسخ برای جلوگیری از نشت اطلاعات مقصد
     const responseHeaders = new Headers();
     for (const [key, value] of upstream.headers) {
-      if (key.toLowerCase() === "transfer-encoding") continue;
+      const k = key.toLowerCase();
+      if (k === "transfer-encoding" || k === "server" || k.startsWith("x-nf-")) {
+        continue;
+      }
       responseHeaders.set(key, value);
     }
 
@@ -72,6 +78,7 @@ export default async function handler(request) {
       headers: responseHeaders,
     });
   } catch (error) {
-    return new Response("Bad Gateway: Relay Failed", { status: 502 });
+    // ۵. پاسخ گنگ برای مبهم‌سازی خطا
+    return new Response(null, { status: 500 });
   }
 }
